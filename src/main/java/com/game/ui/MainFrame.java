@@ -8,8 +8,8 @@ import java.awt.CardLayout;
 
 public class MainFrame extends JFrame {
     private static final String TITLE = "古典兵器拼刀";
-    private static final int WIDTH = 800;
-    private static final int HEIGHT = 600;
+    private static final int WIDTH = 1024;
+    private static final int HEIGHT = 768;
     
     private final CardLayout cardLayout;
     private final JPanel mainPanel;
@@ -18,7 +18,6 @@ public class MainFrame extends JFrame {
     private final InputHandler inputHandler;
     
     private MainMenuPanel menuPanel;
-    private WeaponSelectPanel weaponSelectPanel;
     private GamePanel gamePanel;
     
     public MainFrame() {
@@ -44,11 +43,9 @@ public class MainFrame extends JFrame {
     
     private void createPanels() {
         menuPanel = new MainMenuPanel(this);
-        weaponSelectPanel = new WeaponSelectPanel(this, gameEngine);
         gamePanel = new GamePanel(this, gameEngine);
         
         mainPanel.add(menuPanel, "MENU");
-        mainPanel.add(weaponSelectPanel, "WEAPON_SELECT");
         mainPanel.add(gamePanel, "GAME");
         
         showPanel("MENU");
@@ -75,7 +72,13 @@ public class MainFrame extends JFrame {
     
     public void startGame(boolean isPvp) {
         gameEngine.startNewGame(isPvp, menuPanel.getSelectedDifficulty());
+        createWeaponSelectPanel();
         showPanel("WEAPON_SELECT");
+    }
+    
+    private void createWeaponSelectPanel() {
+        WeaponSelectPanel weaponSelectPanel = new WeaponSelectPanel(this, gameEngine);
+        mainPanel.add(weaponSelectPanel, "WEAPON_SELECT");
     }
     
     public void startGameWithWeapons(com.game.model.WeaponType p1Weapon, 
@@ -94,6 +97,7 @@ public class MainFrame extends JFrame {
     public void restartGame() {
         gamePanel.stopGameLoop();
         gameEngine.setState(com.game.game.GameState.MENU);
+        createWeaponSelectPanel();
         showPanel("WEAPON_SELECT");
     }
 }

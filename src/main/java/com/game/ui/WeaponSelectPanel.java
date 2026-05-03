@@ -212,10 +212,12 @@ public class WeaponSelectPanel extends JPanel implements ActionListener {
         button.setForeground(Color.WHITE);
         button.setFocusPainted(false);
         button.setHorizontalAlignment(SwingConstants.LEFT);
+        button.setOpaque(true);
+        button.setBorderPainted(true);
         
-        String html = "<html><body style='padding: 5px;'>" +
-                      "<b>" + weapon.getName() + "</b><br>" +
-                      "<font size='-1'>" +
+        String html = "<html><body style='padding: 10px;'>" +
+                      "<b><font color='white'>" + weapon.getName() + "</font></b><br>" +
+                      "<font size='-1' color='lightgray'>" +
                       "长度: " + (int)weapon.getLength() + " | " +
                       "耐久: " + (int)weapon.getDurability() + "<br>" +
                       "平衡伤害: " + (int)weapon.getBalanceDamage() + " | " +
