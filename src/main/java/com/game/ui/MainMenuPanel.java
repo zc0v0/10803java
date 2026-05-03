@@ -34,7 +34,7 @@ public class MainMenuPanel extends JPanel implements ActionListener {
         this.selectedDifficulty = Difficulty.NORMAL;
         
         setLayout(new GridBagLayout());
-        setBackground(new Color(40, 40, 50));
+        setBackground(new Color(240, 240, 245));
         
         createComponents();
     }
@@ -46,7 +46,7 @@ public class MainMenuPanel extends JPanel implements ActionListener {
         
         JLabel titleLabel = new JLabel("古典兵器拼刀", SwingConstants.CENTER);
         titleLabel.setFont(new Font("宋体", Font.BOLD, 36));
-        titleLabel.setForeground(new Color(255, 215, 0));
+        titleLabel.setForeground(new Color(60, 60, 120));
         
         gbc.gridx = 0;
         gbc.gridy = 0;
@@ -62,9 +62,9 @@ public class MainMenuPanel extends JPanel implements ActionListener {
             javax.swing.border.TitledBorder.CENTER,
             javax.swing.border.TitledBorder.TOP,
             new Font("宋体", Font.BOLD, 16),
-            new Color(255, 255, 255)
+            new Color(60, 60, 60)
         ));
-        modePanel.setBackground(new Color(60, 60, 70));
+        modePanel.setBackground(new Color(250, 250, 250));
         
         GridBagConstraints modeGbc = new GridBagConstraints();
         modeGbc.fill = GridBagConstraints.HORIZONTAL;
@@ -72,16 +72,18 @@ public class MainMenuPanel extends JPanel implements ActionListener {
         
         pvpButton = new JButton("人人对战");
         pvpButton.setFont(new Font("宋体", Font.BOLD, 18));
-        pvpButton.setBackground(new Color(100, 150, 100));
-        pvpButton.setForeground(Color.WHITE);
+        pvpButton.setBackground(new Color(180, 220, 180));
+        pvpButton.setForeground(Color.BLACK);
         pvpButton.setFocusPainted(false);
+        pvpButton.setOpaque(true);
         pvpButton.addActionListener(this);
         
         pveButton = new JButton("人机对战");
         pveButton.setFont(new Font("宋体", Font.BOLD, 18));
-        pveButton.setBackground(new Color(100, 100, 150));
-        pveButton.setForeground(Color.WHITE);
+        pveButton.setBackground(new Color(180, 180, 220));
+        pveButton.setForeground(Color.BLACK);
         pveButton.setFocusPainted(false);
+        pveButton.setOpaque(true);
         pveButton.addActionListener(this);
         
         modeGbc.gridx = 0;
@@ -106,9 +108,9 @@ public class MainMenuPanel extends JPanel implements ActionListener {
             javax.swing.border.TitledBorder.CENTER,
             javax.swing.border.TitledBorder.TOP,
             new Font("宋体", Font.BOLD, 16),
-            new Color(255, 255, 255)
+            new Color(60, 60, 60)
         ));
-        difficultyPanel.setBackground(new Color(60, 60, 70));
+        difficultyPanel.setBackground(new Color(250, 250, 250));
         
         GridBagConstraints diffGbc = new GridBagConstraints();
         diffGbc.fill = GridBagConstraints.HORIZONTAL;
@@ -116,26 +118,26 @@ public class MainMenuPanel extends JPanel implements ActionListener {
         
         easyRadio = new JRadioButton("简单", true);
         easyRadio.setFont(new Font("宋体", Font.PLAIN, 14));
-        easyRadio.setBackground(new Color(60, 60, 70));
-        easyRadio.setForeground(Color.WHITE);
+        easyRadio.setBackground(new Color(250, 250, 250));
+        easyRadio.setForeground(Color.BLACK);
         easyRadio.addActionListener(this);
         
         normalRadio = new JRadioButton("普通", true);
         normalRadio.setFont(new Font("宋体", Font.PLAIN, 14));
-        normalRadio.setBackground(new Color(60, 60, 70));
-        normalRadio.setForeground(Color.WHITE);
+        normalRadio.setBackground(new Color(250, 250, 250));
+        normalRadio.setForeground(Color.BLACK);
         normalRadio.addActionListener(this);
         
         hardRadio = new JRadioButton("困难");
         hardRadio.setFont(new Font("宋体", Font.PLAIN, 14));
-        hardRadio.setBackground(new Color(60, 60, 70));
-        hardRadio.setForeground(Color.WHITE);
+        hardRadio.setBackground(new Color(250, 250, 250));
+        hardRadio.setForeground(Color.BLACK);
         hardRadio.addActionListener(this);
         
         extremeRadio = new JRadioButton("极难");
         extremeRadio.setFont(new Font("宋体", Font.PLAIN, 14));
-        extremeRadio.setBackground(new Color(60, 60, 70));
-        extremeRadio.setForeground(Color.WHITE);
+        extremeRadio.setBackground(new Color(250, 250, 250));
+        extremeRadio.setForeground(Color.BLACK);
         extremeRadio.addActionListener(this);
         
         difficultyGroup = new ButtonGroup();
@@ -177,7 +179,7 @@ public class MainMenuPanel extends JPanel implements ActionListener {
             SwingConstants.CENTER
         );
         instructionsLabel.setFont(new Font("宋体", Font.PLAIN, 12));
-        instructionsLabel.setForeground(new Color(200, 200, 200));
+        instructionsLabel.setForeground(new Color(80, 80, 80));
         
         gbc.gridx = 0;
         gbc.gridy = 3;

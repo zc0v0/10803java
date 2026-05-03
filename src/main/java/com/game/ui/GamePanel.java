@@ -7,22 +7,28 @@ import com.game.game.GameState;
 import com.game.model.Player;
 import com.game.model.Weapon;
 import com.game.model.WeaponType;
+import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import java.awt.BorderLayout;
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
 import java.awt.RenderingHints;
 import java.awt.Stroke;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Line2D;
-import java.awt.geom.Rectangle2D;
 import java.util.List;
 
-public class GamePanel extends JPanel implements Runnable {
-    private static final int FPS = 60;
+public class GamePanel extends JPanel implements Runnable, ActionListener {
+    private static final int FPS = 120;
     private static final long NANOS_PER_FRAME = 1000000000 / FPS;
     
     private final MainFrame mainFrame;
@@ -36,19 +42,88 @@ public class GamePanel extends JPanel implements Runnable {
     private final Color player1Color = new Color(100, 200, 255);
     private final Color player2Color = new Color(255, 100, 100);
     
+    private final JPanel gameOverButtonPanel;
+    private final JButton restartButton;
+    private final JButton reselectWeaponButton;
+    private final JButton exitToMenuButton;
+    private final JButton exitGameButton;
+    
     public GamePanel(MainFrame mainFrame, GameEngine gameEngine) {
         this.mainFrame = mainFrame;
         this.gameEngine = gameEngine;
         
+        setLayout(new BorderLayout());
         setBackground(backgroundColor);
         setFocusable(true);
         setDoubleBuffered(true);
+        
+        gameOverButtonPanel = new JPanel();
+        gameOverButtonPanel.setLayout(new GridBagLayout());
+        gameOverButtonPanel.setBackground(new Color(240, 240, 245, 220));
+        gameOverButtonPanel.setOpaque(true);
+        gameOverButtonPanel.setVisible(false);
+        
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(10, 15, 10, 15);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        
+        restartButton = new JButton("重新开始 (R)");
+        restartButton.setFont(new Font("宋体", Font.BOLD, 16));
+        restartButton.setBackground(new Color(180, 200, 180));
+        restartButton.setForeground(Color.BLACK);
+        restartButton.setFocusPainted(false);
+        restartButton.setOpaque(true);
+        restartButton.addActionListener(this);
+        
+        reselectWeaponButton = new JButton("重新选择兵器");
+        reselectWeaponButton.setFont(new Font("宋体", Font.BOLD, 16));
+        reselectWeaponButton.setBackground(new Color(180, 180, 220));
+        reselectWeaponButton.setForeground(Color.BLACK);
+        reselectWeaponButton.setFocusPainted(false);
+        reselectWeaponButton.setOpaque(true);
+        reselectWeaponButton.addActionListener(this);
+        
+        exitToMenuButton = new JButton("返回菜单");
+        exitToMenuButton.setFont(new Font("宋体", Font.BOLD, 16));
+        exitToMenuButton.setBackground(new Color(220, 200, 180));
+        exitToMenuButton.setForeground(Color.BLACK);
+        exitToMenuButton.setFocusPainted(false);
+        exitToMenuButton.setOpaque(true);
+        exitToMenuButton.addActionListener(this);
+        
+        exitGameButton = new JButton("退出游戏");
+        exitGameButton.setFont(new Font("宋体", Font.BOLD, 16));
+        exitGameButton.setBackground(new Color(220, 160, 160));
+        exitGameButton.setForeground(Color.BLACK);
+        exitGameButton.setFocusPainted(false);
+        exitGameButton.setOpaque(true);
+        exitGameButton.addActionListener(this);
+        
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gameOverButtonPanel.add(restartButton, gbc);
+        
+        gbc.gridx = 1;
+        gbc.gridy = 0;
+        gameOverButtonPanel.add(reselectWeaponButton, gbc);
+        
+        gbc.gridx = 2;
+        gbc.gridy = 0;
+        gameOverButtonPanel.add(exitToMenuButton, gbc);
+        
+        gbc.gridx = 3;
+        gbc.gridy = 0;
+        gameOverButtonPanel.add(exitGameButton, gbc);
+        
+        add(gameOverButtonPanel, BorderLayout.SOUTH);
     }
     
     public void startGameLoop() {
         running = true;
+        gameOverButtonPanel.setVisible(false);
         gameThread = new Thread(this);
         gameThread.start();
+        requestFocusInWindow();
     }
     
     public void stopGameLoop() {
@@ -111,6 +186,8 @@ public class GamePanel extends JPanel implements Runnable {
         if (gameEngine.getState() == GameState.PLAYING || 
             gameEngine.getState() == GameState.CLOSE_COMBAT) {
             
+            gameOverButtonPanel.setVisible(false);
+            
             drawGround(g2d, width, height);
             drawTrajectories(g2d);
             drawPlayers(g2d);
@@ -121,6 +198,7 @@ public class GamePanel extends JPanel implements Runnable {
                 drawCloseCombatIndicator(g2d, width, height);
             }
         } else if (gameEngine.getState() == GameState.GAME_OVER) {
+            gameOverButtonPanel.setVisible(true);
             drawGameOver(g2d, width, height);
         }
     }
@@ -380,8 +458,8 @@ public class GamePanel extends JPanel implements Runnable {
         if (gameEngine.getDifficulty() != null) {
             g2d.setColor(Color.WHITE);
             g2d.setFont(new Font("宋体", Font.PLAIN, 12));
-            String difficultyText = "难度: " + gameEngine.getDifficulty().getName();
-            g2d.drawString(difficultyText, width / 2 - 40, 20);
+            String difficultyText = "难度: " + gameEngine.getDifficulty().getName() + " | 帧率: " + FPS + "FPS";
+            g2d.drawString(difficultyText, width / 2 - 70, 20);
         }
     }
     
@@ -498,13 +576,28 @@ public class GamePanel extends JPanel implements Runnable {
         String text = winner + " 获胜!";
         int textWidth = g2d.getFontMetrics().stringWidth(text);
         
-        g2d.drawString(text, width / 2 - textWidth / 2, height / 2 - 30);
+        g2d.drawString(text, width / 2 - textWidth / 2, height / 2 - 50);
         
         g2d.setColor(Color.WHITE);
         g2d.setFont(new Font("宋体", Font.PLAIN, 20));
-        String instruction = "按 R 重新开始 | 按 ESC 返回菜单";
+        String instruction = "可点击下方按钮，或按 R 重新开始 | 按 ESC 返回菜单";
         int instrWidth = g2d.getFontMetrics().stringWidth(instruction);
         
-        g2d.drawString(instruction, width / 2 - instrWidth / 2, height / 2 + 30);
+        g2d.drawString(instruction, width / 2 - instrWidth / 2, height / 2 + 10);
+    }
+    
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        Object source = e.getSource();
+        
+        if (source == restartButton) {
+            mainFrame.restartGame();
+        } else if (source == reselectWeaponButton) {
+            mainFrame.restartGame();
+        } else if (source == exitToMenuButton) {
+            mainFrame.returnToMenu();
+        } else if (source == exitGameButton) {
+            System.exit(0);
+        }
     }
 }
